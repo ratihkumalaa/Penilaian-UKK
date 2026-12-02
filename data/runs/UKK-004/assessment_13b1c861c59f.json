@@ -1,0 +1,698 @@
+{
+  "assessment_id": "13b1c861c59f",
+  "student_name": "Febiyanti Nurkarida",
+  "student_id": "UKK-004",
+  "evaluated_at": "2026-12-01T02:31:29.400031+00:00",
+  "grader_mode": "heuristic_fallback",
+  "model_name": "deterministic-rule-engine-v1",
+  "rubric_id": "ukk-construct3-10poin",
+  "rubric_title": "Rubrik Penilaian UKK Construct 3 (Skala 10-100)",
+  "passing_score": 75.0,
+  "total_score": 65.6,
+  "max_score": 100.0,
+  "percentage": 76.3,
+  "passed": true,
+  "summary": "Penilaian otomatis (Heuristic Fallback) untuk project 'UKK_febiyanti' milik Febiyanti Nurkarida. Terdeteksi 4 layout, 17 event block, dan status preview 'http_probe'.",
+  "aggregation": "average",
+  "theory_score": null,
+  "strengths": [
+    "Memahami jenis komponen pada Construct: sangat baik (82.0/100.0).",
+    "Mampu membuat proyek dan mengatur ukuran sesuai kebutuhan: sangat baik (92.0/100.0).",
+    "Memahami penggunaan variabel dengan tipenya di dalam Construct: sangat baik (91.0/100.0).",
+    "Mampu menggunakan event pengecekan kondisi pada Construct: sangat baik (92.0/100.0)."
+  ],
+  "weaknesses": [
+    "Memahami penggunaan komponen Data (Array) dalam Construct: perlu perbaikan (10.0/100.0).",
+    "Memahami penggunaan perintah random pada Construct: perlu perbaikan (10.0/100.0)."
+  ],
+  "integrity_flags": [],
+  "criterion_scores": [
+    {
+      "criterion_id": "P1_FITUR_CONSTRUCT",
+      "criterion_name": "Memahami penggunaan fitur dalam Software Construct",
+      "score": 62.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 50-74]: Penggunaan fitur masih terbatas pada fitur dasar saja. — Alasan nilai: belum memanfaatkan Behavior Construct.",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Plugins (6): Audio, Mouse, Sprite, Text, TiledBg, Touch",
+        "Behaviors (0): -",
+        "Event sheets: 10, Groups: 0, Functions: 1"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": null,
+      "teacher_note": ""
+    },
+    {
+      "criterion_id": "P2_JENIS_KOMPONEN",
+      "criterion_name": "Memahami jenis komponen pada Construct",
+      "score": 82.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 75-84]: Menggunakan komponen utama (Sprite, Text, dll.) dengan tepat. — Alasan nilai: masih ada 13 objek bernama default (48%: BUTTON1, BUTTON2, BUTTON3, BUTTON4).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Total object types: 27, jenis plugin: 6",
+        "Objek bernama default: 13 (48%)"
+      ],
+      "improvement_suggestions": [
+        "Ganti nama objek default: BUTTON1, BUTTON2, BUTTON3, BUTTON4."
+      ],
+      "teacher_override_score": null,
+      "teacher_note": ""
+    },
+    {
+      "criterion_id": "P3_INPUT_KEYBOARD_MOUSE",
+      "criterion_name": "Menguasai penggunaan input keyboard dan mouse pada Construct",
+      "score": 78.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 75-84]: Salah satu atau kedua input berjalan baik dengan fungsi kontrol yang jelas. — Alasan nilai: hanya menggunakan Mouse/Touch (belum ada kontrol Keyboard).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Keyboard plugin: False, Mouse/Touch plugin: True",
+        "Jumlah event/aksi input: 12, Respons preview: unknown"
+      ],
+      "improvement_suggestions": [
+        "Tambahkan plugin Keyboard untuk kontrol tombol."
+      ],
+      "teacher_override_score": null,
+      "teacher_note": ""
+    },
+    {
+      "criterion_id": "P4_PROYEK_DAN_UKURAN",
+      "criterion_name": "Mampu membuat proyek dan mengatur ukuran sesuai kebutuhan",
+      "score": 92.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 85-100]: Viewport dan ukuran tiap layout terkonfigurasi jelas dan proporsional; canvas tampil sesuai pada preview. — Alasan nilai: nilai otomatis dibatasi maksimal 92 (antisipasi kemiripan template/aset).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Viewport project: 720x1280",
+        "Layout dengan ukuran terdefinisi: 4/4",
+        "Canvas preview: terdeteksi"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": null,
+      "teacher_note": ""
+    },
+    {
+      "criterion_id": "P5_LAYOUT_DAN_KOMPONEN_RAPI",
+      "criterion_name": "Mampu membuat layout dan komponen dengan rapi",
+      "score": 63.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 50-74]: Komponen menumpuk, hanya 1 layer, atau banyak nama default. — Alasan nilai: semua komponen menumpuk di 1 layer (belum ada pemisahan layer HUD/UI); masih ada 48% objek bernama default.",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Layouts (4): Layout 1, Layout 2, Layout game, Layout result",
+        "Maks layer per layout: 1, Layer HUD/UI terpisah: False, penamaan default: 13"
+      ],
+      "improvement_suggestions": [
+        "Buat layer khusus 'HUD' atau 'UI' agar komponen antarmuka tertata rapi."
+      ],
+      "teacher_override_score": null,
+      "teacher_note": ""
+    },
+    {
+      "criterion_id": "P6_VARIABEL_DAN_TIPE",
+      "criterion_name": "Memahami penggunaan variabel dengan tipenya di dalam Construct",
+      "score": 91.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 85-100]: Menggunakan >= 2 variabel dengan tipe data yang tepat (mis. number & string/boolean) dalam logika game. — Alasan nilai: nilai otomatis dibatasi maksimal 92.",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Total variabel (global/local/instance): 6",
+        "Tipe variabel terdeteksi: number, string (skor:number, nomorsoal:number, jawab:string, kunci:string, baris:string, datasoal:string)"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": 80.0,
+      "teacher_note": ""
+    },
+    {
+      "criterion_id": "P7_EVENT_KONDISI",
+      "criterion_name": "Mampu menggunakan event pengecekan kondisi pada Construct",
+      "score": 92.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 85-100]: Banyak event kondisi terstruktur (perbandingan nilai, collision, sub-event/percabangan) yang mengendalikan alur game. — Alasan nilai: nilai otomatis dibatasi maksimal 92 (antisipasi kemiripan kode).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Event blocks: 17, total conditions: 21",
+        "Kondisi pengecekan/perbandingan/collision: 5"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": 80.0,
+      "teacher_note": ""
+    },
+    {
+      "criterion_id": "P8_SOUND_EFEK",
+      "criterion_name": "Memahami penambahan sound efek pada Construct",
+      "score": 76.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 75-84]: Aset suara atau aksi Audio ada dan berfungsi. — Alasan nilai: hanya ada 1 file audio (indikasi BGM saja, belum ada SFX interaksi seperti klik/menang/kalah).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Audio plugin: True, berkas audio: 1, aksi Audio di event: 1"
+      ],
+      "improvement_suggestions": [
+        "Sediakan minimal musik latar + sound effect interaksi (klik/benar/salah)."
+      ],
+      "teacher_override_score": null,
+      "teacher_note": ""
+    },
+    {
+      "criterion_id": "P9_DATA_ARRAY",
+      "criterion_name": "Memahami penggunaan komponen Data (Array) dalam Construct",
+      "score": 10.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 10-49]: Tidak menggunakan komponen Data (Array). — Alasan nilai: tidak menggunakan komponen Data (Array).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Array plugin aktif: False, objek Array: -",
+        "Penggunaan Array di Event Sheet: 0 kondisi/aksi"
+      ],
+      "improvement_suggestions": [
+        "Tambahkan komponen Data (Array) pada project Construct 3."
+      ],
+      "teacher_override_score": 75.0,
+      "teacher_note": ""
+    },
+    {
+      "criterion_id": "P10_PERINTAH_RANDOM",
+      "criterion_name": "Memahami penggunaan perintah random pada Construct",
+      "score": 10.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 10-49]: Tidak menggunakan perintah random. — Alasan nilai: tidak ditemukan penggunaan perintah random() atau choose().",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Ekspresi random()/choose()/Math.random ditemukan: 0"
+      ],
+      "improvement_suggestions": [
+        "Gunakan ekspresi random(...) atau choose(...) pada event (mis. acak posisi spawn atau soal)."
+      ],
+      "teacher_override_score": 75.0,
+      "teacher_note": ""
+    }
+  ],
+  "static_report": {
+    "project_name": "UKK_febiyanti",
+    "source_path": "C:\\Users\\user\\AppData\\Local\\Temp\\tmpbxwpho0w.c3p",
+    "source_type": "c3p",
+    "unique_id": "yirimcz97y7",
+    "author": "",
+    "version": "",
+    "viewport": {
+      "width": 720,
+      "height": 1280
+    },
+    "layout_count": 4,
+    "layouts": [
+      {
+        "name": "Layout 1",
+        "event_sheet": "Event sheet 1",
+        "layer_count": 1,
+        "layers": [
+          "Layer 0"
+        ],
+        "instance_count": 3,
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "name": "Layout 2",
+        "event_sheet": "Event sheet 2",
+        "layer_count": 1,
+        "layers": [
+          "Layer 0"
+        ],
+        "instance_count": 1,
+        "width": 1440,
+        "height": 2560
+      },
+      {
+        "name": "Layout game",
+        "event_sheet": "Event sheet game",
+        "layer_count": 1,
+        "layers": [
+          "Layer 0"
+        ],
+        "instance_count": 12,
+        "width": 1440,
+        "height": 2560
+      },
+      {
+        "name": "Layout result",
+        "event_sheet": "Event sheet RESULT",
+        "layer_count": 1,
+        "layers": [
+          "Layer 0"
+        ],
+        "instance_count": 5,
+        "width": 1440,
+        "height": 2560
+      }
+    ],
+    "event_sheet_count": 10,
+    "event_sheets": [
+      {
+        "name": "Event sheet 1",
+        "blocks": 4,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 4,
+        "actions": 4,
+        "input_events": 2,
+        "audio_actions": 1,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 1",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 2",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 2",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet RESULT",
+        "blocks": 3,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 3,
+        "actions": 3,
+        "input_events": 2,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet RESULT",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet game",
+        "blocks": 10,
+        "groups": 0,
+        "functions": 1,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 14,
+        "actions": 25,
+        "input_events": 8,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 5
+      },
+      {
+        "name": "Event sheet game",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet variabel",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 6,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet variabel",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      }
+    ],
+    "object_type_count": 27,
+    "object_types": [
+      {
+        "name": "Audio",
+        "plugin_id": "Audio",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "BUTTON1",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "BUTTON2",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "BUTTON3",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "BUTTON4",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Mouse",
+        "plugin_id": "Mouse",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Sprite",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Sprite2",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TEKSNOMOR",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TEKSSKOR",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TEKS_PERTANYAAN",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TEXTA",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TEXTB",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TEXTC",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TEXTD",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Text",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Text2",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Text3",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TiledBackground",
+        "plugin_id": "TiledBg",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TiledBackground2",
+        "plugin_id": "TiledBg",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TiledBackground3",
+        "plugin_id": "TiledBg",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "TiledBackground4",
+        "plugin_id": "TiledBg",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Touch",
+        "plugin_id": "Touch",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "background1",
+        "plugin_id": "TiledBg",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "credit",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "keluar",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "mulai",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      }
+    ],
+    "default_named_objects": [
+      "BUTTON1",
+      "BUTTON2",
+      "BUTTON3",
+      "BUTTON4",
+      "Sprite",
+      "Sprite2",
+      "Text",
+      "Text2",
+      "Text3",
+      "TiledBackground",
+      "TiledBackground2",
+      "TiledBackground3",
+      "TiledBackground4"
+    ],
+    "default_named_objects_ratio": 0.481,
+    "plugins_used": [
+      "Audio",
+      "Mouse",
+      "Sprite",
+      "Text",
+      "TiledBg",
+      "Touch"
+    ],
+    "behaviors_used": [],
+    "event_block_count": 17,
+    "group_count": 0,
+    "function_count": 1,
+    "variable_count": 6,
+    "comment_count": 0,
+    "condition_count": 21,
+    "action_count": 32,
+    "custom_script_count": 0,
+    "custom_scripts": [],
+    "audio_asset_count": 1,
+    "audio_assets": [
+      "sounds/apalonbeats-chill-chill-music-597085.webm"
+    ],
+    "hud_layer_present": false,
+    "has_keyboard_plugin": false,
+    "has_mouse_or_touch_plugin": true,
+    "input_event_count": 12,
+    "has_audio_plugin": true,
+    "audio_action_count": 1,
+    "has_array_plugin": false,
+    "array_objects": [],
+    "array_event_count": 0,
+    "variable_details": [
+      {
+        "name": "skor",
+        "type": "number",
+        "scope": "event:Event sheet variabel"
+      },
+      {
+        "name": "nomorsoal",
+        "type": "number",
+        "scope": "event:Event sheet variabel"
+      },
+      {
+        "name": "jawab",
+        "type": "string",
+        "scope": "event:Event sheet variabel"
+      },
+      {
+        "name": "kunci",
+        "type": "string",
+        "scope": "event:Event sheet variabel"
+      },
+      {
+        "name": "baris",
+        "type": "string",
+        "scope": "event:Event sheet variabel"
+      },
+      {
+        "name": "datasoal",
+        "type": "string",
+        "scope": "event:Event sheet variabel"
+      }
+    ],
+    "variable_types_used": [
+      "number",
+      "string"
+    ],
+    "comparison_condition_count": 5,
+    "random_expression_count": 0,
+    "random_matches": [],
+    "fingerprint_sha256": "e3e3a1f1502a5f45bde995235ce2a9f4713c79d509944c73a3a143983b4c92ca",
+    "warnings": []
+  },
+  "preview_report": {
+    "url": "http://127.0.0.1:8787/preview/UKK-004-a187142c-71574b/index.html",
+    "mode": "http_probe",
+    "accessible": true,
+    "http_status": 200,
+    "page_title": "UKK_febiyanti",
+    "load_time_ms": 3,
+    "canvas_detected": true,
+    "canvas_dimensions": {},
+    "console_errors": [],
+    "page_errors": [],
+    "network_failures": [],
+    "input_responsiveness": "unknown",
+    "visual_change_after_input": false,
+    "screenshots": [],
+    "notes": [
+      "Playwright belum terpasang. Jalankan 'pip install playwright && playwright install chromium' untuk screenshot & auto-playtest.",
+      "Terdeteksi penanda runtime Construct 3/HTML5 pada HTML."
+    ]
+  },
+  "effective_total_score": 76.3,
+  "practice_average": 76.3,
+  "overall_average": 76.3
+}

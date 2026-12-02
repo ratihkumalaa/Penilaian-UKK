@@ -1,0 +1,159 @@
+{
+  "rubric_id": "ukk-construct3-10poin",
+  "title": "Rubrik Penilaian UKK Construct 3 (Skala 10-100)",
+  "version": "3.0",
+  "aggregation": "average",
+  "passing_score": 75,
+  "criteria": [
+    {
+      "id": "P1_FITUR_CONSTRUCT",
+      "name": "Memahami penggunaan fitur dalam Software Construct",
+      "category": "hybrid",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Penguasaan fitur inti Construct 3 (Event Sheet, Group, Function, Behavior, Plugin, dan export HTML5 yang dapat dijalankan).",
+      "levels": {
+        "85-100": "Memanfaatkan fitur Construct 3 secara lengkap (multi layout, behavior, event group/function) dan game berjalan lancar di preview.",
+        "75-84": "Menggunakan fitur utama Construct 3 dengan baik dan fungsional.",
+        "50-74": "Penggunaan fitur masih terbatas pada fitur dasar saja.",
+        "10-49": "Belum menunjukkan penguasaan fitur Construct 3."
+      },
+      "signals": ["plugins_used", "behaviors_used", "event_sheet_count", "group_count", "function_count", "preview_accessible"]
+    },
+    {
+      "id": "P2_JENIS_KOMPONEN",
+      "name": "Memahami jenis komponen pada Construct",
+      "category": "static",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Pemilihan jenis komponen/objek yang tepat (Sprite, Text, TiledBackground, Button, Audio, Array, Input, dll.).",
+      "levels": {
+        "85-100": "Menggunakan beragam jenis komponen sesuai fungsinya dengan penamaan objek yang jelas.",
+        "75-84": "Menggunakan komponen utama (Sprite, Text, dll.) dengan tepat.",
+        "50-74": "Jenis komponen masih minim atau banyak objek bernama default.",
+        "10-49": "Komponen tidak lengkap."
+      },
+      "signals": ["object_type_count", "plugins_used", "default_named_objects_ratio"]
+    },
+    {
+      "id": "P3_INPUT_KEYBOARD_MOUSE",
+      "name": "Menguasai penggunaan input keyboard dan mouse pada Construct",
+      "category": "hybrid",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Penerapan plugin Keyboard dan Mouse (atau Touch) pada event sheet serta respons kontrol saat preview dimainkan.",
+      "levels": {
+        "85-100": "Menggunakan input Keyboard dan Mouse/Touch secara aktif di event sheet dan merespons pada preview.",
+        "75-84": "Salah satu atau kedua input berjalan baik dengan fungsi kontrol yang jelas.",
+        "50-74": "Plugin input ditambahkan tetapi minim event kontrol.",
+        "10-49": "Tidak ada implementasi input keyboard maupun mouse."
+      },
+      "signals": ["has_keyboard_plugin", "has_mouse_or_touch_plugin", "input_event_count", "input_responsiveness"]
+    },
+    {
+      "id": "P4_PROYEK_DAN_UKURAN",
+      "name": "Mampu membuat proyek dan mengatur ukuran sesuai kebutuhan",
+      "category": "hybrid",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Pengaturan viewport project, ukuran layout yang proporsional, serta kesesuaian ukuran canvas saat preview.",
+      "levels": {
+        "85-100": "Viewport dan ukuran tiap layout terkonfigurasi jelas dan proporsional; canvas tampil sesuai pada preview.",
+        "75-84": "Ukuran viewport/layout tersedia dan tampil baik pada preview.",
+        "50-74": "Pengaturan ukuran kurang sesuai atau terpotong pada preview.",
+        "10-49": "Konfigurasi proyek/ukuran tidak valid."
+      },
+      "signals": ["viewport", "layouts", "canvas_dimensions"]
+    },
+    {
+      "id": "P5_LAYOUT_DAN_KOMPONEN_RAPI",
+      "name": "Mampu membuat layout dan komponen dengan rapi",
+      "category": "hybrid",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Kerapian susunan layout, pemisahan layer (Background/Game/HUD-UI), penamaan objek, dan tampilan visual pada preview.",
+      "levels": {
+        "85-100": "Multi-layout tersusun rapi dengan pemisahan layer (termasuk HUD/UI), penamaan objek bersih, visual preview rapi.",
+        "75-84": "Susunan layout cukup rapi dan terbaca.",
+        "50-74": "Komponen menumpuk, hanya 1 layer, atau banyak nama default.",
+        "10-49": "Layout tidak rapi atau kosong."
+      },
+      "signals": ["layout_count", "hud_layer_present", "default_named_objects_ratio", "screenshots"]
+    },
+    {
+      "id": "P6_VARIABEL_DAN_TIPE",
+      "name": "Memahami penggunaan variabel dengan tipenya di dalam Construct",
+      "category": "static",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Penggunaan Global/Local Variable maupun Instance Variable dengan tipe data yang tepat (number, string, boolean).",
+      "levels": {
+        "85-100": "Menggunakan >= 2 variabel dengan tipe data yang tepat (mis. number & string/boolean) dalam logika game.",
+        "75-84": "Menggunakan variabel (mis. skor/nyawa) dengan tipe yang sesuai.",
+        "50-74": "Variabel dibuat tetapi penggunaannya masih sangat terbatas.",
+        "10-49": "Tidak menggunakan variabel sama sekali."
+      },
+      "signals": ["variable_count", "variable_details", "variable_types_used"]
+    },
+    {
+      "id": "P7_EVENT_KONDISI",
+      "name": "Mampu menggunakan event pengecekan kondisi pada Construct",
+      "category": "static",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Implementasi event bersyarat (compare variable, collision, trigger, sub-event, else) untuk mengatur alur logika game.",
+      "levels": {
+        "85-100": "Banyak event kondisi terstruktur (perbandingan nilai, collision, sub-event/percabangan) yang mengendalikan alur game.",
+        "75-84": "Event pengecekan kondisi berjalan untuk mekanik inti.",
+        "50-74": "Hanya terdapat 1-2 event kondisi sangat dasar.",
+        "10-49": "Tidak ada logika pengecekan kondisi."
+      },
+      "signals": ["event_block_count", "condition_count", "comparison_condition_count"]
+    },
+    {
+      "id": "P8_SOUND_EFEK",
+      "name": "Memahami penambahan sound efek pada Construct",
+      "category": "static",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Penambahan plugin Audio, berkas suara/SFX pada project, dan pemanggilan aksi Play Audio pada event.",
+      "levels": {
+        "85-100": "Plugin Audio aktif, memiliki aset suara/SFX, dan dipanggil melalui event (Audio Play).",
+        "75-84": "Aset suara atau aksi Audio ada dan berfungsi.",
+        "50-74": "Hanya menambahkan plugin Audio atau file suara tanpa dipicu di event.",
+        "10-49": "Tidak ada implementasi sound efek."
+      },
+      "signals": ["has_audio_plugin", "audio_asset_count", "audio_action_count"]
+    },
+    {
+      "id": "P9_DATA_ARRAY",
+      "name": "Memahami penggunaan komponen Data (Array) dalam Construct",
+      "category": "static",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Penambahan komponen objek Array dan pemanfaatannya di event sheet (Set, At, Push, For Each, Load JSON, dll.).",
+      "levels": {
+        "85-100": "Komponen Array dibuat dan aktif digunakan dalam event sheet (baca/tulis/iterasi data).",
+        "75-84": "Objek Array ada dan dipakai secara sederhana pada event.",
+        "50-74": "Objek Array ditambahkan tetapi belum dimanfaatkan di event sheet.",
+        "10-49": "Tidak menggunakan komponen Data (Array)."
+      },
+      "signals": ["has_array_plugin", "array_objects", "array_event_count"]
+    },
+    {
+      "id": "P10_PERINTAH_RANDOM",
+      "name": "Memahami penggunaan perintah random pada Construct",
+      "category": "static",
+      "min_score": 10,
+      "max_score": 100,
+      "description": "Penggunaan ekspresi pengacakan (random(...), choose(...), atau Math.random()) pada event/aksi/variabel/script.",
+      "levels": {
+        "85-100": "Ekspresi random()/choose() digunakan aktif pada logika game (spawn, soal acak, posisi, atau variasi).",
+        "75-84": "Terdapat penggunaan perintah random sederhana pada event.",
+        "50-74": "Indikasi pengacakan sangat minim.",
+        "10-49": "Tidak menggunakan perintah random."
+      },
+      "signals": ["random_expression_count", "random_matches"]
+    }
+  ]
+}

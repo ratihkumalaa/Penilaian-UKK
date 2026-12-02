@@ -1,0 +1,718 @@
+{
+  "assessment_id": "7ff117387007",
+  "student_name": "Muhammad Syarro Pudin",
+  "student_id": "UKK-013",
+  "evaluated_at": "2026-12-01T02:43:42.303807+00:00",
+  "grader_mode": "heuristic_fallback",
+  "model_name": "deterministic-rule-engine-v1",
+  "rubric_id": "ukk-construct3-10poin",
+  "rubric_title": "Rubrik Penilaian UKK Construct 3 (Skala 10-100)",
+  "passing_score": 75.0,
+  "total_score": 69.7,
+  "max_score": 100.0,
+  "percentage": 69.7,
+  "passed": false,
+  "summary": "Penilaian otomatis (Heuristic Fallback) untuk project 'UKK_Msyarropudin' milik Muhammad Syarro Pudin. Terdeteksi 5 layout, 22 event block, dan status preview 'http_probe'.",
+  "aggregation": "average",
+  "theory_score": null,
+  "strengths": [
+    "Memahami penggunaan fitur dalam Software Construct: sangat baik (81.0/100.0).",
+    "Memahami jenis komponen pada Construct: sangat baik (91.0/100.0).",
+    "Mampu membuat proyek dan mengatur ukuran sesuai kebutuhan: sangat baik (92.0/100.0).",
+    "Memahami penggunaan variabel dengan tipenya di dalam Construct: sangat baik (89.0/100.0).",
+    "Mampu menggunakan event pengecekan kondisi pada Construct: sangat baik (92.0/100.0).",
+    "Memahami penambahan sound efek pada Construct: sangat baik (89.0/100.0).",
+    "Memahami penggunaan komponen Data (Array) dalam Construct: sangat baik (92.0/100.0)."
+  ],
+  "weaknesses": [],
+  "integrity_flags": [
+    "DUPLIKAT TERDETEKSI (96.6%): Karya identik/mirip dengan milik Aldy Nurcahya (Project: UKK_AldyN). Pengurangan nilai otomatis (-15 poin/kriteria).",
+    "DUPLIKAT TERDETEKSI (100.0%): Karya identik/mirip dengan milik Fahrizal Rahman (Project: UKK_fahrizal). Pengurangan nilai otomatis (-15 poin/kriteria).",
+    "DUPLIKAT TERDETEKSI (100.0%): Karya identik/mirip dengan milik Muhamad Rizky Ramadhan (Project: Ukk Muhamadrizkyramadhan). Pengurangan nilai otomatis (-15 poin/kriteria)."
+  ],
+  "criterion_scores": [
+    {
+      "criterion_id": "P1_FITUR_CONSTRUCT",
+      "criterion_name": "Memahami penggunaan fitur dalam Software Construct",
+      "score": 81.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 75-84]: Menggunakan fitur utama Construct 3 dengan baik dan fungsional. — Alasan nilai: nilai otomatis dibatasi maksimal 92 (antisipasi kemiripan template/aset).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Plugins (5): Arr, Audio, Sprite, Text, Touch",
+        "Behaviors (2): Rotate, Sin",
+        "Event sheets: 10, Groups: 0, Functions: 2"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": 66.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    },
+    {
+      "criterion_id": "P2_JENIS_KOMPONEN",
+      "criterion_name": "Memahami jenis komponen pada Construct",
+      "score": 91.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 85-100]: Menggunakan beragam jenis komponen sesuai fungsinya dengan penamaan objek yang jelas. — Alasan nilai: masih ada 2 objek bernama default (6%: Sprite, Sprite2).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Total object types: 29, jenis plugin: 5",
+        "Objek bernama default: 2 (6%)"
+      ],
+      "improvement_suggestions": [
+        "Ganti nama objek default: Sprite, Sprite2."
+      ],
+      "teacher_override_score": 76.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    },
+    {
+      "criterion_id": "P3_INPUT_KEYBOARD_MOUSE",
+      "criterion_name": "Menguasai penggunaan input keyboard dan mouse pada Construct",
+      "score": 78.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 75-84]: Salah satu atau kedua input berjalan baik dengan fungsi kontrol yang jelas. — Alasan nilai: hanya menggunakan Mouse/Touch (belum ada kontrol Keyboard).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Keyboard plugin: False, Mouse/Touch plugin: True",
+        "Jumlah event/aksi input: 11, Respons preview: unknown"
+      ],
+      "improvement_suggestions": [
+        "Tambahkan plugin Keyboard untuk kontrol tombol."
+      ],
+      "teacher_override_score": 63.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    },
+    {
+      "criterion_id": "P4_PROYEK_DAN_UKURAN",
+      "criterion_name": "Mampu membuat proyek dan mengatur ukuran sesuai kebutuhan",
+      "score": 92.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 85-100]: Viewport dan ukuran tiap layout terkonfigurasi jelas dan proporsional; canvas tampil sesuai pada preview. — Alasan nilai: nilai otomatis dibatasi maksimal 92 (antisipasi kemiripan template/aset).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Viewport project: 480x854",
+        "Layout dengan ukuran terdefinisi: 5/5",
+        "Canvas preview: terdeteksi"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": 77.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    },
+    {
+      "criterion_id": "P5_LAYOUT_DAN_KOMPONEN_RAPI",
+      "criterion_name": "Mampu membuat layout dan komponen dengan rapi",
+      "score": 72.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 50-74]: Komponen menumpuk, hanya 1 layer, atau banyak nama default. — Alasan nilai: semua komponen menumpuk di 1 layer (belum ada pemisahan layer HUD/UI); masih ada 6% objek bernama default.",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Layouts (5): Layout 1, LayoutGame, LayoutGameover, Layoutberhasil, layout about",
+        "Maks layer per layout: 1, Layer HUD/UI terpisah: False, penamaan default: 2"
+      ],
+      "improvement_suggestions": [
+        "Buat layer khusus 'HUD' atau 'UI' agar komponen antarmuka tertata rapi."
+      ],
+      "teacher_override_score": 57.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    },
+    {
+      "criterion_id": "P6_VARIABEL_DAN_TIPE",
+      "criterion_name": "Memahami penggunaan variabel dengan tipenya di dalam Construct",
+      "score": 89.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 85-100]: Menggunakan >= 2 variabel dengan tipe data yang tepat (mis. number & string/boolean) dalam logika game. — Alasan nilai: nilai otomatis dibatasi maksimal 92.",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Total variabel (global/local/instance): 5",
+        "Tipe variabel terdeteksi: boolean, number (Benar:boolean, Benar:boolean, Indexsoal:number, Score:number, Nyawa:number)"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": 74.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    },
+    {
+      "criterion_id": "P7_EVENT_KONDISI",
+      "criterion_name": "Mampu menggunakan event pengecekan kondisi pada Construct",
+      "score": 92.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 85-100]: Banyak event kondisi terstruktur (perbandingan nilai, collision, sub-event/percabangan) yang mengendalikan alur game. — Alasan nilai: nilai otomatis dibatasi maksimal 92 (antisipasi kemiripan kode).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Event blocks: 22, total conditions: 26",
+        "Kondisi pengecekan/perbandingan/collision: 12"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": 77.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    },
+    {
+      "criterion_id": "P8_SOUND_EFEK",
+      "criterion_name": "Memahami penambahan sound efek pada Construct",
+      "score": 89.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 85-100]: Plugin Audio aktif, memiliki aset suara/SFX, dan dipanggil melalui event (Audio Play). — Alasan nilai: nilai otomatis dibatasi maksimal 92 (antisipasi aset bawaan/copy-paste).",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Audio plugin: True, berkas audio: 3, aksi Audio di event: 5"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": 74.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    },
+    {
+      "criterion_id": "P9_DATA_ARRAY",
+      "criterion_name": "Memahami penggunaan komponen Data (Array) dalam Construct",
+      "score": 92.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 85-100]: Komponen Array dibuat dan aktif digunakan dalam event sheet (baca/tulis/iterasi data). — Alasan nilai: nilai otomatis dibatasi maksimal 92.",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Array plugin aktif: True, objek Array: Data",
+        "Penggunaan Array di Event Sheet: 30 kondisi/aksi"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": 77.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    },
+    {
+      "criterion_id": "P10_PERINTAH_RANDOM",
+      "criterion_name": "Memahami penggunaan perintah random pada Construct",
+      "score": 71.0,
+      "max_score": 100.0,
+      "rationale": "[Kategori 50-74]: Indikasi pengacakan sangat minim. — Alasan nilai: perintah random()/choose() baru dipakai 1 kali.",
+      "min_score": 10.0,
+      "evidence_citations": [
+        "Ekspresi random()/choose()/Math.random ditemukan: 1",
+        "Event sheet 2: int(random(2))"
+      ],
+      "improvement_suggestions": [],
+      "teacher_override_score": 56.0,
+      "teacher_note": "Penalti duplikat otomatis (-15)."
+    }
+  ],
+  "static_report": {
+    "project_name": "UKK_Msyarropudin",
+    "source_path": "C:\\Users\\user\\AppData\\Local\\Temp\\tmpjr4fsn6_.c3p",
+    "source_type": "c3p",
+    "unique_id": "72k4l2ohp2r",
+    "author": "",
+    "version": "",
+    "viewport": {
+      "width": 480,
+      "height": 854
+    },
+    "layout_count": 5,
+    "layouts": [
+      {
+        "name": "Layout 1",
+        "event_sheet": "Event sheet 1",
+        "layer_count": 1,
+        "layers": [
+          "Layer 0"
+        ],
+        "instance_count": 4,
+        "width": 960,
+        "height": 1708
+      },
+      {
+        "name": "LayoutGame",
+        "event_sheet": "Event sheet 2",
+        "layer_count": 1,
+        "layers": [
+          "Layer 0"
+        ],
+        "instance_count": 10,
+        "width": 960,
+        "height": 1708
+      },
+      {
+        "name": "LayoutGameover",
+        "event_sheet": "Event sheet 4",
+        "layer_count": 1,
+        "layers": [
+          "Layer 0"
+        ],
+        "instance_count": 4,
+        "width": 960,
+        "height": 1708
+      },
+      {
+        "name": "Layoutberhasil",
+        "event_sheet": "Event sheet 3",
+        "layer_count": 1,
+        "layers": [
+          "Layer 0"
+        ],
+        "instance_count": 4,
+        "width": 960,
+        "height": 1708
+      },
+      {
+        "name": "layout about",
+        "event_sheet": "Event sheet 5",
+        "layer_count": 1,
+        "layers": [
+          "Layer 0"
+        ],
+        "instance_count": 3,
+        "width": 960,
+        "height": 1708
+      }
+    ],
+    "event_sheet_count": 10,
+    "event_sheets": [
+      {
+        "name": "Event sheet 1",
+        "blocks": 2,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 2,
+        "actions": 2,
+        "input_events": 2,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 1",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 2",
+        "blocks": 13,
+        "groups": 0,
+        "functions": 2,
+        "variables": 3,
+        "comments": 0,
+        "conditions": 17,
+        "actions": 58,
+        "input_events": 4,
+        "audio_actions": 1,
+        "array_events": 30,
+        "comparison_conditions": 12
+      },
+      {
+        "name": "Event sheet 2",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 3",
+        "blocks": 3,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 3,
+        "actions": 10,
+        "input_events": 2,
+        "audio_actions": 2,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 3",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 4",
+        "blocks": 3,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 3,
+        "actions": 10,
+        "input_events": 2,
+        "audio_actions": 2,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 4",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 5",
+        "blocks": 1,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 1,
+        "actions": 1,
+        "input_events": 1,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      },
+      {
+        "name": "Event sheet 5",
+        "blocks": 0,
+        "groups": 0,
+        "functions": 0,
+        "variables": 0,
+        "comments": 0,
+        "conditions": 0,
+        "actions": 0,
+        "input_events": 0,
+        "audio_actions": 0,
+        "array_events": 0,
+        "comparison_conditions": 0
+      }
+    ],
+    "object_type_count": 29,
+    "object_types": [
+      {
+        "name": "BGberhasil",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "BGgameover",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "BGgameplay",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "BGmenu",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Data",
+        "plugin_id": "Arr",
+        "is_global": true,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "JUDUL",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Jawaban1",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Jawaban2",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Panelsoal",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Score",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Sprite",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [
+          "Rotate"
+        ],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Sprite2",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Tekan",
+        "plugin_id": "Touch",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "Textjawaban2",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 1
+      },
+      {
+        "name": "about",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "berhasil",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [
+          "Sin"
+        ],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "infopembuat",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "mainmenu",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "mainmenu2",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "menu",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "mulailagi",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "mulailagi2",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "nyawa",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "panelscore",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "play",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "soud",
+        "plugin_id": "Audio",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "textjawaban1",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 1
+      },
+      {
+        "name": "textsoal",
+        "plugin_id": "Text",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      },
+      {
+        "name": "tutor",
+        "plugin_id": "Sprite",
+        "is_global": false,
+        "behaviors": [],
+        "instance_variable_count": 0
+      }
+    ],
+    "default_named_objects": [
+      "Sprite",
+      "Sprite2"
+    ],
+    "default_named_objects_ratio": 0.069,
+    "plugins_used": [
+      "Arr",
+      "Audio",
+      "Sprite",
+      "Text",
+      "Touch"
+    ],
+    "behaviors_used": [
+      "Rotate",
+      "Sin"
+    ],
+    "event_block_count": 22,
+    "group_count": 0,
+    "function_count": 2,
+    "variable_count": 5,
+    "comment_count": 0,
+    "condition_count": 26,
+    "action_count": 81,
+    "custom_script_count": 0,
+    "custom_scripts": [],
+    "audio_asset_count": 3,
+    "audio_assets": [
+      "sounds/camila_noir-tranquil-gameplay-smooth-chill-326848.webm",
+      "sounds/ennismore0-goofy-ahh-car-horn-200870.webm",
+      "sounds/u_il1eh7oxly-laugh-1-242067.webm"
+    ],
+    "hud_layer_present": false,
+    "has_keyboard_plugin": false,
+    "has_mouse_or_touch_plugin": true,
+    "input_event_count": 11,
+    "has_audio_plugin": true,
+    "audio_action_count": 5,
+    "has_array_plugin": true,
+    "array_objects": [
+      "Data"
+    ],
+    "array_event_count": 30,
+    "variable_details": [
+      {
+        "name": "Benar",
+        "type": "boolean",
+        "scope": "instance:Textjawaban2"
+      },
+      {
+        "name": "Benar",
+        "type": "boolean",
+        "scope": "instance:textjawaban1"
+      },
+      {
+        "name": "Indexsoal",
+        "type": "number",
+        "scope": "event:Event sheet 2"
+      },
+      {
+        "name": "Score",
+        "type": "number",
+        "scope": "event:Event sheet 2"
+      },
+      {
+        "name": "Nyawa",
+        "type": "number",
+        "scope": "event:Event sheet 2"
+      }
+    ],
+    "variable_types_used": [
+      "boolean",
+      "number"
+    ],
+    "comparison_condition_count": 12,
+    "random_expression_count": 1,
+    "random_matches": [
+      "Event sheet 2: int(random(2))"
+    ],
+    "fingerprint_sha256": "b630479e267f308aebdffc340551f872df27dcb3f86cf6bfd4e02c4edaeb0e7f",
+    "warnings": []
+  },
+  "preview_report": {
+    "url": "http://127.0.0.1:8787/preview/UKK-013-455a5f5c-7c892b/index.html",
+    "mode": "http_probe",
+    "accessible": true,
+    "http_status": 200,
+    "page_title": "UKK_Msyarropudin",
+    "load_time_ms": 1,
+    "canvas_detected": true,
+    "canvas_dimensions": {},
+    "console_errors": [],
+    "page_errors": [],
+    "network_failures": [],
+    "input_responsiveness": "unknown",
+    "visual_change_after_input": false,
+    "screenshots": [],
+    "notes": [
+      "Playwright belum terpasang. Jalankan 'pip install playwright && playwright install chromium' untuk screenshot & auto-playtest.",
+      "Terdeteksi penanda runtime Construct 3/HTML5 pada HTML."
+    ]
+  },
+  "effective_total_score": 69.7,
+  "practice_average": 69.7,
+  "overall_average": 69.7
+}

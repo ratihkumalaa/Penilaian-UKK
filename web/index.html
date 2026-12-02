@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKK AI Assessment System — Construct 3</title>
+  <style>
+    /* ── TEMA PUTIH BERSIH ──────────────────────────────────────── */
+    :root {
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dde1ec;
+      --text: #1a1d2e;
+      --muted: #6b7280;
+      --primary: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.07);
+    }
+    header h1 { margin: 0; font-size: 1.25rem; color: #1a1d2e; font-weight: 700; }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .container {
+      max-width: 1340px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.05);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid #e8ecf7;
+      padding-bottom: 8px;
+      font-weight: 700;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+    input[type="text"], input[type="password"], input[type="url"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+    }
+    textarea { font-family: Consolas, monospace; font-size: 0.8rem; min-height: 160px; }
+    input[type="file"] { font-size: 0.85rem; color: var(--muted); background: var(--surface-alt); padding: 7px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background .15s, box-shadow .15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; margin-top: 14px; box-shadow: 0 2px 8px rgba(59,130,246,.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-pass { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .badge-fail { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .badge-info { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .badge-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+    .kpi .label { font-size: 0.74rem; color: var(--muted); font-weight: 500; }
+    .kpi .val { font-size: 1.2rem; font-weight: 700; margin-top: 2px; color: var(--primary-dark); }
+    /* ── Kartu kriteria ─────────────────────────── */
+    .criterion {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      transition: box-shadow .15s;
+    }
+    .criterion:hover { box-shadow: 0 2px 10px rgba(59,130,246,.1); }
+    .criterion-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .criterion-head strong { font-size: 0.93rem; color: #1a1d2e; }
+    .bar-bg {
+      height: 7px;
+      background: #e8ecf7;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+    /* Inline edit section */
+    .edit-section {
+      background: #f8faff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .edit-section label { margin-top: 0; color: #4b5563; font-size: 0.78rem; }
+    .edit-section input { background: #fff; }
+    .save-btn-inline {
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .save-btn-inline:hover { background: #1d4ed8; }
+    .saved-flash { color: #16a34a; font-size: 0.78rem; font-weight: 600; }
+    /* ── Progress bar ─────── */
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    ul.compact { margin: 6px 0; padding-left: 18px; font-size: 0.85rem; }
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .screenshots figure {
+      margin: 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+    }
+    .screenshots img { width: 100%; border-radius: 4px; display: block; }
+    .screenshots figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .history-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .history-item:hover { border-color: var(--primary); background: #f0f5ff; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.85rem; }
+    .checkbox-row input { width: auto; }
+    .error-box {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    .ok-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #15803d;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .preview-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f0f0f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .preview-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    /* ── Score summary table ─── */
+    .score-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 12px 0;
+    }
+    .score-summary-table th {
+      background: #f0f4ff;
+      color: #374151;
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 2px solid #e0e7ff;
+      font-weight: 600;
+    }
+    .score-summary-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #f0f2f7;
+      vertical-align: middle;
+    }
+    .score-summary-table tr:hover td { background: #f8faff; }
+    .score-editable {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .score-editable input[type="number"] {
+      width: 72px;
+      padding: 5px 7px;
+      font-size: 0.88rem;
+    }
+    .score-editable input[type="text"] {
+      flex: 1;
+      min-width: 120px;
+      padding: 5px 7px;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>📋 UKK AI Assessment System — Construct 3</h1>
+      <p>Penilaian Otomatis Berbasis Rubrik (Skala 10–100) · Static Analysis · Live Preview</p>
+    </div>
+    <div class="row">
+      <button class="btn btn-secondary" onclick="copySheetsTsv()">📋 Salin ke Google Sheets</button>
+      <a href="/api/export_sheets.csv" class="btn btn-secondary">⬇ Download CSV</a>
+      <a href="/api/export.csv" class="btn btn-secondary">⬇ Export Data</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside>
+      <div class="card">
+        <h2>1. Input Karya Peserta</h2>
+        <label for="studentName">Nama Peserta</label>
+        <input id="studentName" type="text" placeholder="Contoh: Budi Santoso" value="Peserta Demo UKK" />
+
+        <label for="studentId">NIS / ID Peserta</label>
+        <input id="studentId" type="text" placeholder="Contoh: 2026001" value="UKK-001" />
+
+        <label for="c3pFile">Upload File Project (.c3p)</label>
+        <input id="c3pFile" type="file" accept=".c3p,.zip" />
+
+        <label for="sampleSelect">Atau Gunakan Sampel Tersedia</label>
+        <select id="sampleSelect">
+          <option value="">-- Pilih file sampel --</option>
+        </select>
+
+        <label for="previewUrl">Link Game Playable (Preview URL)</label>
+        <input id="previewUrl" type="url" placeholder="https://contoh-game.itch.io/ukk-game (opsional)" />
+
+        <label style="margin-top:14px;display:block;font-weight:600;">— atau —</label>
+        <label for="zipPreviewFile" style="margin-top:8px;">
+          Upload ZIP Export HTML5 <span class="muted" style="font-weight:400;">(dari Construct 3: File → Export → HTML5 Website)</span>
+        </label>
+        <input id="zipPreviewFile" type="file" accept=".zip" onchange="uploadZipPreview()" style="margin-top:4px;" />
+        <div id="zipPreviewStatus" class="muted" style="margin-top:4px;font-size:0.82rem;"></div>
+        <div id="zipSessionId" style="display:none;"></div>
+
+        <label for="apiKey">Gemini API Key (Opsional — kosongkan untuk mode Heuristic)</label>
+        <input id="apiKey" type="password" placeholder="AIza..." />
+
+        <div class="checkbox-row">
+          <input id="forceHeuristic" type="checkbox" />
+          <span>Paksa mode Heuristic (tanpa memanggil LLM eksternal)</span>
+        </div>
+
+        <label for="rubricEditor">Rubrik UKK (JSON — dapat disesuaikan)</label>
+        <textarea id="rubricEditor"></textarea>
+        <button class="btn btn-secondary" style="width:100%;margin-top:8px;" onclick="saveRubric()">
+          💾 Simpan Perubahan Rubrik
+        </button>
+        <div id="rubricSaveStatus" style="display:none;"></div>
+
+        <button id="assessBtn" class="btn btn-primary" onclick="runAssessment()">
+          Mulai Penilaian Otomatis
+        </button>
+        <div id="formError" class="error-box" style="display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h2>Simpan ke Google Sheets</h2>
+        <p class="muted" style="margin-top:0;">
+          Klik <strong>Salin untuk Google Sheets</strong> di pojok kanan atas lalu tempel (<code>Ctrl+V</code>) ke Google Sheets,
+          atau kirim otomatis via Apps Script Web App:
+        </p>
+        <label for="sheetsWebhookUrl">URL Google Apps Script Web App</label>
+        <input id="sheetsWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        <label for="sheetsTabName">Nama Tab Sheet</label>
+        <input id="sheetsTabName" type="text" value="Rekap UKK" />
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="syncToGoogleSheets()">
+          Kirim Rekap ke Google Sheets
+        </button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:8px;" onclick="toggleAppsScript()">
+          Lihat / Salin Kode Apps Script
+        </button>
+        <div id="appsScriptBox" style="display:none;margin-top:10px;">
+          <textarea id="appsScriptCode" readonly style="min-height:130px;"></textarea>
+        </div>
+        <div id="sheetsSyncStatus" style="display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="row" style="justify-content:space-between;align-items:center;border-bottom:2px solid #e8ecf7;padding-bottom:8px;margin-bottom:14px;">
+          <h2 style="border:none;padding:0;margin:0;">Riwayat Penilaian</h2>
+          <button class="btn btn-secondary" style="padding:4px 10px;font-size:0.78rem;color:var(--danger);border-color:#fca5a5;" onclick="clearAllRuns()">🗑 Hapus Semua</button>
+        </div>
+        <div id="historyList" class="muted">Belum ada penilaian tersimpan.</div>
+      </div>
+
+      <div id="duplicatesCard" class="card" style="margin-top: 20px; display:none; border-color:#fcd34d; background:#fffbeb;">
+        <h2 style="color:#92400e;border-bottom-color:#fde68a;">⚠ Deteksi Duplikat / Kemiripan</h2>
+        <div id="duplicatesList" class="muted"></div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h2>🎮 Preview ZIP Tersimpan</h2>
+        <div id="previewSessionsList" class="muted">Memuat...</div>
+      </div>
+    </aside>
+
+    <main>
+      <div id="resultCard" class="card">
+        <h2>2. Hasil Penilaian & Review Asesor</h2>
+        <p class="muted">
+          Unggah file <code>.c3p</code> atau pilih file sampel di panel kiri lalu klik
+          <strong>Mulai Penilaian Otomatis</strong>.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentResult = null;
+
+    async function init() {
+      const [rubricRes, samplesRes, runsRes] = await Promise.all([
+        fetch('/api/rubric').then(r => r.json()),
+        fetch('/api/samples').then(r => r.json()),
+        fetch('/api/runs').then(r => r.json())
+      ]);
+      document.getElementById('rubricEditor').value = JSON.stringify(rubricRes, null, 2);
+
+      const sel = document.getElementById('sampleSelect');
+      (samplesRes.samples || []).forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        sel.appendChild(opt);
+      });
+      if ((samplesRes.samples || []).length > 0) {
+        sel.value = samplesRes.samples[0];
+      }
+
+      renderHistory(runsRes.runs || []);
+      renderDuplicates(runsRes.duplicates || []);
+      if ((runsRes.runs || []).length > 0) {
+        renderResult(runsRes.runs[0]);
+      }
+      loadPreviewSessions();
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ── ZIP HTML5 Preview Upload ──────────────────────────────────────────────
+    async function uploadZipPreview() {
+      const fileInput = document.getElementById('zipPreviewFile');
+      const file = fileInput.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('zipPreviewStatus');
+      statusEl.textContent = '⏳ Mengekstrak dan menyiapkan preview game...';
+      statusEl.style.color = '';
+      try {
+        const b64 = await fileToBase64(file);
+        const studentId = document.getElementById('studentId').value.trim() || 'preview';
+        const resp = await fetch('/api/upload_preview', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ zip_base64: b64, student_id: studentId })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          statusEl.textContent = '❌ Error: ' + (data.error || 'Upload gagal');
+          statusEl.style.color = '#c0392b';
+          return;
+        }
+        statusEl.innerHTML = `✅ Preview siap — ${data.file_count} file, ${data.size_mb} MB. Entry: <code>${escapeHtml(data.entry_file)}</code>`;
+        statusEl.style.color = '#27ae60';
+        // Store session id for assessment
+        document.getElementById('zipSessionId').textContent = data.session_id;
+        // Auto-fill preview URL for assessment
+        document.getElementById('previewUrl').value = data.local_url || '';
+        // Show iframe directly
+        showZipPreview(data.preview_url);
+        // Refresh session list
+        loadPreviewSessions();
+      } catch (err) {
+        statusEl.textContent = '❌ Gagal: ' + err.message;
+        statusEl.style.color = '#c0392b';
+      }
+    }
+
+    function showZipPreview(previewPath) {
+      const existing = document.getElementById('quickPreviewPanel');
+      if (existing) existing.remove();
+      const main = document.getElementById('resultCard');
+      const div = document.createElement('div');
+      div.id = 'quickPreviewPanel';
+      div.className = 'card';
+      div.style.marginTop = '20px';
+      div.innerHTML = `
+        <h2>🎮 Preview Game (ZIP HTML5)</h2>
+        <div class="preview-frame-wrap">
+          <iframe src="${escapeHtml(previewPath)}"
+            allow="autoplay; fullscreen; gamepad; keyboard-map"
+            allowfullscreen
+            style="border:0;width:100%;height:500px;display:block;border-radius:8px;"></iframe>
+        </div>
+        <p class="muted" style="margin-top:8px;font-size:0.78rem;">
+          Game berjalan dari server lokal. Tidak memerlukan koneksi internet.
+          <button class="btn btn-secondary" style="padding:4px 10px;font-size:0.78rem;margin-left:10px;"
+            onclick="document.getElementById('quickPreviewPanel').remove()">Tutup</button>
+        </p>`;
+      main.after(div);
+    }
+
+    async function loadPreviewSessions() {
+      try {
+        const resp = await fetch('/api/preview_sessions');
+        const data = await resp.json();
+        renderPreviewSessions(data.sessions || []);
+      } catch (e) {
+        const box = document.getElementById('previewSessionsList');
+        if (box) box.textContent = 'Gagal memuat sesi.';
+      }
+    }
+
+    function renderPreviewSessions(sessions) {
+      const box = document.getElementById('previewSessionsList');
+      if (!box) return;
+      if (!sessions.length) {
+        box.textContent = 'Belum ada preview ZIP yang diunggah.';
+        return;
+      }
+      box.innerHTML = sessions.map(s => `
+        <div class="history-item">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="btn btn-secondary" style="padding:3px 10px;font-size:0.78rem;"
+                onclick="showZipPreview('${escapeHtml(s.preview_url_path)}')">▶ Buka</button>
+              <strong style="font-size:0.85rem;">${escapeHtml(s.session_id.slice(0, 16))}…</strong>
+            </div>
+            <button class="btn btn-secondary" style="padding:3px 8px;font-size:0.75rem;color:var(--danger);"
+              onclick="deletePreviewSession('${escapeHtml(s.session_id)}')">Hapus</button>
+          </div>
+          <div class="muted" style="font-size:0.78rem;margin-top:4px;">
+            ${s.file_count} file &bull; ${s.size_mb} MB &bull; Entry: <code>${escapeHtml(s.entry_file)}</code>
+          </div>
+        </div>`).join('');
+    }
+
+    async function deletePreviewSession(sessionId) {
+      await fetch('/api/delete_preview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId })
+      });
+      loadPreviewSessions();
+    }
+
+    async function saveRubric() {
+      const box = document.getElementById('rubricSaveStatus');
+      box.style.display = 'none';
+      try {
+        const parsed = JSON.parse(document.getElementById('rubricEditor').value);
+        const resp = await fetch('/api/rubric', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(parsed)
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Gagal menyimpan rubrik');
+        document.getElementById('rubricEditor').value = JSON.stringify(data.rubric, null, 2);
+        box.className = 'ok-box';
+        box.textContent = 'Rubrik berhasil disimpan!';
+        box.style.display = 'block';
+      } catch (e) {
+        box.className = 'error-box';
+        box.textContent = e.message;
+        box.style.display = 'block';
+      }
+    }
+
+    async function deleteRun(assessmentId, event) {
+      if (event) event.stopPropagation();
+      if (!confirm('Hapus data penilaian ini?')) return;
+      await fetch('/api/delete_run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ assessment_id: assessmentId })
+      });
+      const runsRes = await fetch('/api/runs').then(r => r.json());
+      const runs = runsRes.runs || [];
+      renderHistory(runs);
+      renderDuplicates(runsRes.duplicates || []);
+      if (currentResult && currentResult.assessment_id === assessmentId) {
+        if (runs.length > 0) {
+          renderResult(runs[0]);
+        } else {
+          currentResult = null;
+          document.getElementById('resultCard').innerHTML = `
+            <h2>2. Hasil Penilaian & Review Asesor</h2>
+            <p class="muted">Unggah file <code>.c3p</code> atau pilih file sampel di panel kiri lalu klik <strong>Mulai Penilaian Otomatis</strong>.</p>
+          `;
+        }
+      }
+    }
+
+    async function clearAllRuns() {
+      if (!confirm('Hapus SEMUA data penilaian dan preview ZIP tersimpan?')) return;
+      await fetch('/api/clear_runs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ include_previews: true })
+      });
+      currentResult = null;
+      renderHistory([]);
+      renderDuplicates([]);
+      loadPreviewSessions();
+      const quickPreview = document.getElementById('quickPreviewPanel');
+      if (quickPreview) quickPreview.remove();
+      document.getElementById('resultCard').innerHTML = `
+        <h2>2. Hasil Penilaian & Review Asesor</h2>
+        <p class="muted">Semua data telah dihapus. Silakan unggah file <code>.c3p</code> atau pilih file sampel di panel kiri lalu klik <strong>Mulai Penilaian Otomatis</strong>.</p>
+      `;
+    }
+
+    async function runAssessment() {
+      const errBox = document.getElementById('formError');
+      errBox.style.display = 'none';
+      const btn = document.getElementById('assessBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sedang menganalisis & menilai...';
+
+      try {
+        let rubricObj = null;
+        const rubricText = document.getElementById('rubricEditor').value.trim();
+        if (rubricText) {
+          rubricObj = JSON.parse(rubricText);
+        }
+
+        const payload = {
+          student_name: document.getElementById('studentName').value,
+          student_id: document.getElementById('studentId').value,
+          preview_url: document.getElementById('previewUrl').value,
+          api_key: document.getElementById('apiKey').value,
+          force_heuristic: document.getElementById('forceHeuristic').checked,
+          sample_file: document.getElementById('sampleSelect').value,
+          rubric: rubricObj
+        };
+
+        const fileInput = document.getElementById('c3pFile');
+        if (fileInput.files && fileInput.files[0]) {
+          payload.project_base64 = await fileToBase64(fileInput.files[0]);
+          payload.project_filename = fileInput.files[0].name;
+        }
+
+        // If a ZIP preview was uploaded, also pass the session_id so server builds local URL
+        const sessId = document.getElementById('zipSessionId').textContent.trim();
+        if (sessId) payload.preview_session_id = sessId;
+
+        const resp = await fetch('/api/assess', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Penilaian gagal');
+
+        renderResult(data);
+        const runsRes = await fetch('/api/runs').then(r => r.json());
+        renderHistory(runsRes.runs || []);
+        renderDuplicates(runsRes.duplicates || []);
+      } catch (e) {
+        errBox.textContent = e.message;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Mulai Penilaian Otomatis';
+      }
+    }
+
+    function renderDuplicates(duplicates) {
+      const card = document.getElementById('duplicatesCard');
+      const box = document.getElementById('duplicatesList');
+      if (!card || !box) return;
+      const crossStudent = (duplicates || []).filter(d => !d.same_student);
+      const sameStudent = (duplicates || []).filter(d => d.same_student);
+      if (!crossStudent.length && !sameStudent.length) {
+        card.style.display = 'none';
+        return;
+      }
+      card.style.display = 'block';
+      let html = '';
+      if (crossStudent.length) {
+        html += `<div style="color:#b91c1c;font-weight:700;margin-bottom:6px;">🚨 Terdeteksi Karya Kembar (Peserta Berbeda):</div>`;
+        html += crossStudent.map(d => `
+          <div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:0.82rem;color:#7f1d1d;">
+            <div><strong>${escapeHtml(d.student_a)}</strong> ↔ <strong>${escapeHtml(d.student_b)}</strong></div>
+            <div>Kemiripan Objek: <strong>${d.similarity_pct}%</strong> | Variabel: ${d.variable_similarity_pct}% | Audio: ${d.audio_similarity_pct}%</div>
+            <div class="muted" style="font-size:0.76rem;">Project: ${escapeHtml(d.project_a)} vs ${escapeHtml(d.project_b)}</div>
+          </div>
+        `).join('');
+      }
+      if (sameStudent.length) {
+        html += `<div style="color:#92400e;font-weight:600;margin-top:6px;margin-bottom:4px;font-size:0.82rem;">ℹ Penilaian Ganda (Peserta Sama): ${sameStudent.length} pasang</div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function renderHistory(runs) {
+      const box = document.getElementById('historyList');
+      if (!runs.length) {
+        box.textContent = 'Belum ada penilaian tersimpan.';
+        return;
+      }
+      box.innerHTML = '';
+      runs.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'history-item';
+        const score = r.effective_total_score ?? r.total_score;
+        div.innerHTML = `
+          <div class="row" style="justify-content:space-between;">
+            <strong>${escapeHtml(r.student_name)}</strong>
+            <div class="row" style="gap:6px;">
+              <span class="badge ${r.passed ? 'badge-pass' : 'badge-fail'}">${score}/${r.max_score}</span>
+              <button class="btn btn-secondary" style="padding:2px 7px;font-size:0.74rem;color:var(--danger);"
+                onclick="deleteRun('${escapeHtml(r.assessment_id)}', event)">✕</button>
+            </div>
+          </div>
+          <div class="muted">${escapeHtml((r.static_report || {}).project_name || '-')} • ${escapeHtml(r.grader_mode)}</div>
+        `;
+        div.onclick = () => renderResult(r);
+        box.appendChild(div);
+      });
+    }
+
+    function renderResult(r) {
+      currentResult = r;
+      const st = r.static_report || {};
+      const pv = r.preview_report || {};
+      const effectiveTotal = r.effective_total_score ?? r.total_score;
+      const practiceAvg = r.practice_average ?? effectiveTotal;
+      const overallAvg = r.overall_average ?? practiceAvg;
+      const previewUrl = (pv.url || '').trim();
+
+      const livePreviewHtml = `
+        <div class="criterion" style="border-color: var(--primary-dark); margin-top: 12px;">
+          <div class="row" style="justify-content:space-between;">
+            <strong>Live Preview Game (Mainkan Langsung)</strong>
+            <div class="row">
+              <button class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="reloadLivePreview()">Muat Ulang</button>
+              <button class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="fullscreenPreview()">Layar Penuh</button>
+              ${previewUrl ? `<a class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" href="${escapeHtml(previewUrl)}" target="_blank">Buka Tab Baru</a>` : ''}
+            </div>
+          </div>
+          <div class="row" style="margin-top:8px;">
+            <input id="livePreviewInput" type="url" style="flex:1;" value="${escapeHtml(previewUrl)}" placeholder="Masukkan link game Construct 3 (https://...)" />
+            <button class="btn btn-secondary" style="padding:8px 12px;" onclick="applyLivePreviewUrl()">Tampilkan</button>
+          </div>
+          ${previewUrl ? `
+            <div id="previewFrameWrap" class="preview-frame-wrap">
+              <iframe id="liveGameFrame" src="${escapeHtml(previewUrl)}" allow="autoplay; fullscreen; gamepad; keyboard-map" allowfullscreen></iframe>
+            </div>
+            <div class="muted" style="margin-top:6px;font-size:0.78rem;">
+              Jika game tidak tampil di kotak preview karena kebijakan <code>X-Frame-Options</code> situs hosting, klik <strong>Buka Tab Baru</strong> atau lihat hasil screenshot Playwright di bawah.
+            </div>
+          ` : `
+            <p class="muted" style="margin:10px 0 0;">
+              Belum ada URL game. Masukkan link game HTML5 peserta di atas lalu klik <strong>Tampilkan</strong> untuk mencoba langsung.
+            </p>
+          `}
+        </div>
+      `;
+
+      const flagsHtml = (r.integrity_flags || []).length
+        ? `<div class="error-box" style="border-color:#fcd34d;color:#92400e;background:#fffbeb;">
+             <strong>Peringatan Integritas / Kualitas:</strong>
+             <ul class="compact">${r.integrity_flags.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+           </div>`
+        : '';
+
+      const criteriaHtml = (r.criterion_scores || []).map((cs, idx) => {
+        const eff = cs.teacher_override_score ?? cs.score;
+        const minS = cs.min_score ?? 10;
+        const maxS = cs.max_score ?? 100;
+        const pct = maxS ? Math.min(100, (eff / maxS) * 100) : 0;
+        return `
+          <div class="criterion">
+            <div class="criterion-head">
+              <strong>${idx + 1}. ${escapeHtml(cs.criterion_name)}</strong>
+              <span class="badge badge-info">${eff} / ${maxS}</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <label style="margin-top:6px;">Alasan / Deskripsi Penilaian (dapat diedit):</label>
+            <textarea id="ov_rationale_${cs.criterion_id}" style="min-height:54px;font-family:inherit;font-size:0.86rem;">${escapeHtml(cs.rationale || '')}</textarea>
+            <div class="muted" style="margin-top:6px;"><strong>Bukti:</strong></div>
+            <ul class="compact">${(cs.evidence_citations || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
+            ${(cs.improvement_suggestions || []).length ? `
+              <div class="muted"><strong>Saran Perbaikan:</strong></div>
+              <ul class="compact">${cs.improvement_suggestions.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+            ` : ''}
+            <div class="edit-section">
+              <div>
+                <label>Nilai (${minS}–${maxS})</label>
+                <input type="number" step="1" min="${minS}" max="${maxS}"
+                  id="ov_score_${cs.criterion_id}"
+                  value="${cs.teacher_override_score ?? ''}"
+                  placeholder="${cs.score}" />
+              </div>
+              <div>
+                <label>Catatan Asesor</label>
+                <input type="text" id="ov_note_${cs.criterion_id}"
+                  value="${escapeHtml(cs.teacher_note || '')}"
+                  placeholder="Catatan penyesuaian nilai..." />
+              </div>
+              <button class="save-btn-inline" onclick="saveOverrides()">💾 Simpan</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const shotsHtml = (pv.screenshots || []).length
+        ? `<div class="screenshots">
+            ${pv.screenshots.map(s => `
+              <figure>
+                <img src="/api/screenshot?path=${encodeURIComponent(s.path)}" alt="${escapeHtml(s.stage)}" />
+                <figcaption>Tahap: ${escapeHtml(s.stage)}</figcaption>
+              </figure>
+            `).join('')}
+           </div>`
+        : `<p class="muted">Tidak ada screenshot (mode preview: <code>${escapeHtml(pv.mode || 'skipped')}</code>).</p>`;
+
+      document.getElementById('resultCard').innerHTML = `
+        <div class="row" style="justify-content:space-between;align-items:flex-start;">
+          <div>
+            <h2 style="border:none;padding:0;margin:0;">${escapeHtml(r.student_name)} (${escapeHtml(r.student_id || '-')})</h2>
+            <div class="muted">Project: <strong>${escapeHtml(st.project_name || '-')}</strong> • Mode: <code>${escapeHtml(r.grader_mode)}</code> (${escapeHtml(r.model_name)})</div>
+          </div>
+          <div class="row" style="gap:8px;">
+            <span class="badge ${r.passed ? 'badge-pass' : 'badge-fail'}" style="font-size:0.95rem;padding:6px 14px;">
+              Praktik: ${practiceAvg} | Akhir: ${overallAvg} • ${r.passed ? 'LULUS' : 'BELUM LULUS'}
+            </span>
+            <button class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;color:var(--danger);border-color:#fca5a5;" onclick="deleteRun('${escapeHtml(r.assessment_id)}')">🗑 Hapus</button>
+          </div>
+        </div>
+
+        <div class="criterion" style="margin-top:12px;background:#f8faff;border-color:#e0e7ff;">
+          <div class="row" style="gap:12px;">
+            <div style="flex:1;min-width:180px;">
+              <label style="margin-top:0;">Edit Nama Peserta</label>
+              <input id="editStudentName" type="text" value="${escapeHtml(r.student_name || '')}" />
+            </div>
+            <div style="width:160px;">
+              <label style="margin-top:0;">Edit NIS / ID</label>
+              <input id="editStudentId" type="text" value="${escapeHtml(r.student_id || '')}" />
+            </div>
+          </div>
+          <label style="margin-top:8px;">Edit Ringkasan Penilaian</label>
+          <textarea id="editSummary" style="min-height:58px;font-family:inherit;font-size:0.88rem;">${escapeHtml(r.summary || '')}</textarea>
+          <div class="row" style="justify-content:flex-end;margin-top:8px;">
+            <button class="save-btn-inline" onclick="saveOverrides()">💾 Simpan Identitas & Ringkasan</button>
+          </div>
+        </div>
+
+        ${flagsHtml}
+        ${livePreviewHtml}
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="label">Layouts</div><div class="val">${st.layout_count ?? 0}</div></div>
+          <div class="kpi"><div class="label">Event Blocks</div><div class="val">${st.event_block_count ?? 0}</div></div>
+          <div class="kpi"><div class="label">Variables (Tipe)</div><div class="val">${st.variable_count ?? 0} (${(st.variable_types_used || []).length})</div></div>
+          <div class="kpi"><div class="label">Input Events</div><div class="val">${st.input_event_count ?? 0}</div></div>
+          <div class="kpi"><div class="label">Audio Actions</div><div class="val">${st.audio_action_count ?? 0}</div></div>
+          <div class="kpi"><div class="label">Data Array</div><div class="val">${st.has_array_plugin ? (st.array_event_count ?? 0) + ' ev' : 'Tidak ada'}</div></div>
+          <div class="kpi"><div class="label">Random() Calls</div><div class="val">${st.random_expression_count ?? 0}</div></div>
+          <div class="kpi"><div class="label">Preview Status</div><div class="val">${pv.accessible ? 'Aktif' : (pv.mode || '-')}</div></div>
+        </div>
+
+        <div class="muted" style="margin-bottom:14px;">
+          <strong>Viewport:</strong> ${st.viewport?.width ? `${st.viewport.width}x${st.viewport.height}` : '-'} |
+          <strong>Behaviors:</strong> ${escapeHtml((st.behaviors_used || []).join(', ') || '-')} |
+          <strong>Plugins:</strong> ${escapeHtml((st.plugins_used || []).join(', ') || '-')} |
+          <strong>Tipe Var:</strong> ${escapeHtml((st.variable_types_used || []).join(', ') || '-')} |
+          <strong>Fingerprint:</strong> <code>${escapeHtml((st.fingerprint_sha256 || '').slice(0, 16))}...</code>
+        </div>
+
+        <h2>Rincian Skor per Kriteria Rubrik (Skala 10–100)</h2>
+        ${criteriaHtml}
+
+        <div class="criterion" style="margin-top:12px;background:#f8faff;border-color:#c7d2fe;">
+          <div class="row">
+            <div style="width:180px;">
+              <label style="margin-top:0;">11. Nilai Teori (Opsional)</label>
+              <input id="theoryScoreInput" type="number" min="0" max="100" step="1"
+                value="${r.theory_score ?? ''}" placeholder="Kosong jika belum ada" />
+            </div>
+            <div style="flex:1;">
+              <div class="muted">12. Rata-rata Praktik: <strong>${practiceAvg}</strong> | Rata-rata Akhir: <strong>${overallAvg}</strong></div>
+              <button class="btn btn-primary" style="margin-top:8px;width:auto;" onclick="saveOverrides()">💾 Simpan Semua Perubahan & Teori</button>
+            </div>
+          </div>
+          <div id="saveOverrideMsg" class="ok-box" style="display:none;"></div>
+        </div>
+
+        <h2 style="margin-top:22px;">Bukti Playable Preview</h2>
+        <div class="muted">
+          URL: ${pv.url ? `<a href="${escapeHtml(pv.url)}" target="_blank" style="color:var(--primary-dark);">${escapeHtml(pv.url)}</a>` : '-'} |
+          Canvas: ${pv.canvas_detected ? 'Terdeteksi' : 'Tidak terdeteksi'} |
+          Respons Input: ${escapeHtml(pv.input_responsiveness || 'unknown')} |
+          Console Errors: ${(pv.console_errors || []).length}
+        </div>
+        ${(pv.notes || []).length ? `<ul class="compact">${pv.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>` : ''}
+        ${shotsHtml}
+      `;
+    }
+
+    async function saveOverrides() {
+      if (!currentResult) return;
+      const overrides = {};
+      (currentResult.criterion_scores || []).forEach(cs => {
+        const sVal = document.getElementById(`ov_score_${cs.criterion_id}`).value;
+        const nVal = document.getElementById(`ov_note_${cs.criterion_id}`).value;
+        const rEl = document.getElementById(`ov_rationale_${cs.criterion_id}`);
+        overrides[cs.criterion_id] = {
+          score: sVal === '' ? null : Number(sVal),
+          note: nVal,
+          rationale: rEl ? rEl.value : cs.rationale
+        };
+      });
+      const tEl = document.getElementById('theoryScoreInput');
+      const theoryScore = tEl && tEl.value !== '' ? Number(tEl.value) : null;
+      const nameEl = document.getElementById('editStudentName');
+      const idEl = document.getElementById('editStudentId');
+      const sumEl = document.getElementById('editSummary');
+      const resp = await fetch('/api/override', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          assessment_id: currentResult.assessment_id,
+          student_name: nameEl ? nameEl.value : currentResult.student_name,
+          student_id: idEl ? idEl.value : currentResult.student_id,
+          summary: sumEl ? sumEl.value : currentResult.summary,
+          theory_score: theoryScore,
+          overrides
+        })
+      });
+      const updated = await resp.json();
+      if (resp.ok) {
+        renderResult(updated);
+        const msg = document.getElementById('saveOverrideMsg');
+        if (msg) {
+          msg.textContent = '✅ Perubahan nilai, identitas, dan catatan berhasil disimpan!';
+          msg.style.display = 'block';
+        }
+        const runsRes = await fetch('/api/runs').then(r => r.json());
+        renderHistory(runsRes.runs || []);
+        renderDuplicates(runsRes.duplicates || []);
+      }
+    }
+
+    function applyLivePreviewUrl() {
+      const inp = document.getElementById('livePreviewInput');
+      if (!inp || !currentResult) return;
+      currentResult.preview_report = currentResult.preview_report || {};
+      currentResult.preview_report.url = inp.value.trim();
+      renderResult(currentResult);
+    }
+
+    function reloadLivePreview() {
+      const frame = document.getElementById('liveGameFrame');
+      if (frame) frame.src = frame.src;
+    }
+
+    function fullscreenPreview() {
+      const wrap = document.getElementById('previewFrameWrap');
+      if (wrap && wrap.requestFullscreen) wrap.requestFullscreen();
+    }
+
+    async function copySheetsTsv() {
+      const resp = await fetch('/api/export_sheets.tsv');
+      const tsv = await resp.text();
+      await navigator.clipboard.writeText(tsv);
+      alert('Tabel matriks nilai (format Google Sheets) disalin! Buka Google Sheets lalu tekan Ctrl+V pada sel A1.');
+    }
+
+    async function toggleAppsScript() {
+      const box = document.getElementById('appsScriptBox');
+      const area = document.getElementById('appsScriptCode');
+      if (box.style.display === 'none') {
+        if (!area.value) {
+          const data = await fetch('/api/apps_script').then(r => r.json());
+          area.value = data.code || '';
+        }
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    async function syncToGoogleSheets() {
+      const box = document.getElementById('sheetsSyncStatus');
+      box.style.display = 'none';
+      const webhookUrl = document.getElementById('sheetsWebhookUrl').value.trim();
+      const sheetName = document.getElementById('sheetsTabName').value.trim() || 'Rekap UKK';
+      try {
+        const resp = await fetch('/api/sync_sheets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ webhook_url: webhookUrl, sheet_name: sheetName, include_formulas: true })
+        });
+        const data = await resp.json();
+        if (!resp.ok || data.ok === false) throw new Error(data.error || 'Gagal kirim ke Google Sheets');
+        box.className = 'ok-box';
+        box.innerHTML = `Berhasil terkirim ke Google Sheets! ${data.sheet_url ? `<a href="${escapeHtml(data.sheet_url)}" target="_blank" style="color:var(--primary-dark);">Buka Sheet</a>` : ''}`;
+        box.style.display = 'block';
+      } catch (e) {
+        box.className = 'error-box';
+        box.textContent = e.message;
+        box.style.display = 'block';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    init();
+  </script>
+</body>
+</html>
